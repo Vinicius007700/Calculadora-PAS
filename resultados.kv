@@ -1,0 +1,43 @@
+#:import hex kivy.utils.get_color_from_hex
+
+<Resultados>
+    GridLayout:
+        rows: 3
+        padding: 0  # Margem ao redor do layout
+        spacing: 0  # Remove o espaço extra entre os widgets
+        size_hint: 0.8, None
+        width: 800  # Define a largura do layout
+        height: 200  # Define a altura do layout
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}  # Centraliza o BoxLayout na tela
+       
+        Label:
+            id:nota_parte_1
+            font_size: 40
+            size: 800, 100
+            height: 100  # Define uma altura fixa para o rótulo
+            color: 0, 0, 0, 1  # Texto branco
+            text_size: self.width, None
+            halign: 'center'  # Alinha o texto horizontalmente
+            valign: 'middle'  # Alinha o texto no topo do Label
+            text_size: self.size  # Faz o texto respeitar o tamanho do Label
+        Label:
+            id:nota_parte_2
+            font_size: 40
+            size: 800, 100
+            height: 100  # Define uma altura fixa para o rótulo
+            color: 0, 0, 0, 1  # Texto branco
+            text_size: self.width, None
+            halign: 'center'  # Alinha o texto horizontalmente
+            valign: 'middle'  # Alinha o texto no topo do Label
+            text_size: self.size  # Faz o texto respeitar o tamanho do Label
+        Label:
+            id:nota_total
+            font_size: 40
+            size: 800, 100
+            height: 100  # Define uma altura fixa para o rótulo
+            color: 0, 0, 0, 1  # Texto branco
+            text_size: self.width, None
+            halign: 'center'  # Alinha o texto horizontalmente
+            valign: 'middle'  # Alinha o texto no topo do Label
+            text_size: self.size  # Faz o texto respeitar o tamanho do Label
+   

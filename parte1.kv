@@ -1,0 +1,77 @@
+#:import hex kivy.utils.get_color_from_hex
+<Input@TextInput>
+    font_size: 20
+    color: 0, 0, 0, 1
+    text_size: self.width, None
+    multiline: False
+    size_hint_y: None
+    height: 100
+    background_color: 1, 1, 1, 1  # Fundo branco
+    foreground_color: 0, 0, 0, 1  # Texto preto
+    cursor_color: 0, 0, 0, 1  # Cor do cursor
+    input_filter: 'int'
+
+<Parte1>
+    BoxLayout:
+        orientation: 'vertical'
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        size_hint: 1, 1
+        height: self.minimum_height  # Ajusta a altura com base no conteúdo
+        GridLayout:
+            cols:1
+            rows:1
+            size_hint: 1, 1
+            Label:
+                id: titulo
+                text:"Parte 1"
+                font_size: 60
+                height: 100
+                size_hint_y : None
+                color: 0, 0, 0, 1  # Texto branco
+                text_size: self.width, None 
+                halign: 'center'
+                valign:'middle'
+        GridLayout:
+            rows: 1
+            spacing : 10
+            padding: [10, 10, 10, 10]  # Espaçamento interno
+            size_hint: 1, 1
+            Label:
+                id: num_parte
+                text:"Quantas questões há no total na parte 1 da prova?"
+                font_size: 40
+                color: 0, 0, 0, 1  # Texto branco
+                text_size: self.width, None
+                halign: 'center'  # Alinha o texto horizontalmente
+                valign: 'middle'  # Alinha o texto no topo do Label
+        GridLayout:
+            cols:4
+            spacing:10
+            size_hint: 1, 1
+            height: 50
+            pos_hint:{"center" : 0.5}    
+            Input:
+                id: tipo_a  
+                hint_text: "Tipo A"
+                on_text: root.verificar_campos()
+            Input:
+                id:tipo_b
+                hint_text: "Tipo B"
+                on_text: root.verificar_campos()
+                
+            Input:
+                id: tipo_c
+                hint_text:"Tipo C"
+                on_text: root.verificar_campos()
+            Input:
+                id: tipo_d
+                hint_text:"Tipo D"
+                on_text: root.verificar_campos()
+
+        Button:
+            id: confirmar_notas
+            text: "Deseja salvar as notas?"
+            on_release: root.salvar_valores()
+            opacity: 0  # Inicialmente invisível
+            disabled: True  # Inicialmente desativado
+    

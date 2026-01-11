@@ -1,0 +1,31 @@
+#:import hex kivy.utils.get_color_from_hex
+
+<TelaSecundaria>:
+    GridLayout:
+        rows: 3  # Define que o GridLayout terá 3 linhas
+        padding: 0  # Remove o padding ao redor do GridLayout
+        spacing: 0  # Remove o espaço entre os widgets dentro do GridLayout
+        size_hint: 0.8, None  # Ajusta o tamanho do GridLayout
+        height: 400  # Altura do GridLayout (ajuste conforme necessário)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}  # Centraliza o GridLayout na tela
+
+        Label:
+            text: 'Para utilizar esta calculadora, é necessário que você saiba quantas questões de tipo A, B, C e D existem na prova, a fim de que possamos obter um cálculo mais fiel de sua nota. Primeiro iremos começar calculando, sua nota na parte 1 da prova, a famosa prova de línguas.'
+            font_size: 30
+            size_hint_y: None  # Permite definir uma altura fixa
+            height: 200  # Altura do Label (ajuste conforme necessário)
+            color: 0, 0, 0, 1
+            text_size: self.width, None  # Define largura para quebra automática
+            halign: 'center'  # Alinha o texto horizontalmente
+            valign: 'top'  # Alinha o texto no topo do Label
+
+        Button:
+            text: "Aperte aqui para calcular a parte 1!!"
+            font_size: 30
+            size_hint: 0.8, None  # Ajusta o tamanho do botão
+            height: 50  # Altura do botão
+            background_color: 0.23, 0.08, 0.92, 1
+            background_normal: ''
+            pos_hint: {"center_x": 0.5, "y": 0.05}  # Posiciona o botão perto do fundo
+            on_release: app.calcula_parte_1()
+           
